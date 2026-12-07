@@ -27,12 +27,16 @@
 
 shape.missing = This {$kind} is required.
 shape.unreadable = That is not a valid {$kind}.
+shape.oversized = That {$kind} is too large to send.
+shape.interrupted = That {$kind} did not arrive in full. Try again.
 
 Boolean.shape.missing = Answer yes or no.
 Boolean.shape.unreadable = Answer yes or no.
 Collection.shape.unreadable = That is not a list.
 CreditCard.shape.unreadable = Check the card details and try again.
 Enum.shape.unreadable = Choose one of the options offered.
+File.shape.oversized = That file is too large to upload. Choose a smaller one.
+File.shape.interrupted = The upload did not finish. Try again.
 Money.shape.unreadable = Enter an amount and a currency.
 
 # =============================================================================================
@@ -54,6 +58,7 @@ kind.Name = name
 kind.Number = number
 kind.Password = password
 kind.PhoneNumber = phone number
+kind.Slot = time
 kind.Text = text
 kind.Time = time
 kind.Uri = web address
@@ -113,6 +118,11 @@ until = Choose a {$kind} before {$bound}.
 through = Choose a {$kind} no later than {$bound}.
 interval = Choose a {$kind} in steps of {$bound}.
 precision = Enter the time to the nearest {$bound}.
+
+# Deliberately no {$bound}: the bound is the id of the application's slot source, which means
+# nothing to somebody choosing a time. A slot that was on offer when the page was drawn can be
+# gone by the time it is submitted, so the sentence says what to do about it.
+available = That {$kind} is not available. Choose another.
 
 # -- Allow and deny lists -----------------------------------------------------------------------
 
