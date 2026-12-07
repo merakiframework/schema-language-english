@@ -27,12 +27,16 @@
 
 shape.missing = This {$kind} is required.
 shape.unreadable = That is not a valid {$kind}.
+shape.oversized = That {$kind} is too large to send.
+shape.interrupted = That {$kind} did not arrive in full. Try again.
 
 Boolean.shape.missing = Answer yes or no.
 Boolean.shape.unreadable = Answer yes or no.
 Collection.shape.unreadable = That is not a list.
 CreditCard.shape.unreadable = Check the card details and try again.
 Enum.shape.unreadable = Choose one of the options offered.
+File.shape.oversized = That file is too large to upload. Choose a smaller one.
+File.shape.interrupted = The upload did not finish. Try again.
 Money.shape.unreadable = Enter an amount and a currency.
 
 # =============================================================================================
