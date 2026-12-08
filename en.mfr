@@ -164,18 +164,15 @@ Password.maxLength = That password is longer than {$bound} characters.
 
 # -- Addresses ---------------------------------------------------------------------------------
 
-# Required, used, and the difference between them. A country asks for some parts and has no place
-# for others, and both are read from its own published format — so "we need this" and "there is no
-# such thing here" are different sentences, and only one of them is the reader's fault.
+# Each part is required, optional or ignored, like a field. The country's own published format
+# says which unless the form said otherwise, and only a required part that was left out has
+# anything to tell the reader. A part the country has no place for is ignored: it is thrown away
+# before anything reads it, so there is no sentence for it — the reader did nothing wrong.
 streetRequired = Enter a street address.
+dependentLocalityRequired = Enter a {$part}.
 localityRequired = Enter a {$part}.
 subdivisionRequired = Enter a {$part}.
 postalCodeRequired = Enter a {$part}.
-
-localityUsed = Addresses in that country do not have a {$part}. Leave it empty.
-dependentLocalityUsed = Addresses in that country do not have a {$part}. Leave it empty.
-subdivisionUsed = Addresses in that country do not have a {$part}. Leave it empty.
-postalCodeUsed = Addresses in that country do not have a {$part}. Leave it empty.
 
 postalCodeFormat = That is not a valid {$part} for the country you chose.
 knownSubdivision = That is not a {$part} we recognise for the country you chose.
@@ -198,6 +195,7 @@ currencyRequired = Choose a currency.
 amountRequired = Enter an amount.
 expiryRequired = Enter the expiry date as it is printed on the card.
 nameRequired = Enter the cardholder's name as it is printed on the card.
+securityCodeRequired = Enter the security code. It is the 3 or 4 digits on the card.
 countryRequired = Choose a country.
 
 CreditCard.numberRequired = Enter the card number.
