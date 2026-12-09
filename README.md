@@ -74,8 +74,10 @@ does not list, and — the one that matters most — a message naming a variable
 such as `{$minimum}` where the library supplies `{$bound}`.
 
 `--strict` adds the fourth: a key the format says a complete pack has (`completePack`) that this pack
-has no wording for. Without it an incomplete pack exits 0, which would let a constraint added
-upstream land here silently — the opposite of what the weekly run is for.
+has no wording for. Complete means something to say for every failure, and the words a sentence is
+built from: `list.separator`, `list.lastSeparator`, `bound.true` and `bound.false`. Without
+`--strict` an incomplete pack exits 0, which would let a constraint added upstream land here
+silently — the opposite of what the weekly run is for.
 
 The same check runs in CI on every push and pull request, every Monday, and on demand — **Run
 workflow** on the Actions tab, or `gh workflow run tests -R merakiframework/schema-language-english`
@@ -97,7 +99,10 @@ your language — `{$kind}` and `{$part}` resolve through the `kind.*` and `part
 define, and a list-valued `{$bound}` is joined using your own `list.separator` and
 `list.lastSeparator`.
 
-Full instructions are in [docs/MESSAGES.md](https://github.com/merakiframework/schema/blob/main/docs/MESSAGES.md).
+Full instructions are in [Language packs](https://github.com/merakiframework/schema-spec#language-packs)
+in meraki/schema-spec, which defines the format: what a resource is, how a key is looked up, what
+complete means, and how to check a pack. `vendor/bin/check-language-pack --keys` lists every key you
+may write, with the variables each may name.
 
 ## Development
 
