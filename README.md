@@ -13,22 +13,25 @@ A sentence is written once and rendered identically wherever the schema is used.
 composer require meraki/schema-language-english:dev-main
 ```
 
-`dev-main` while `meraki/schema` is in alpha: this pack tracks the library's vocabulary, which is
-still moving, so there is nothing stable to pin to yet. It gets a version of its own — not the
-library's — once `meraki/schema` reaches a real release.
+`dev-main` while `meraki/schema` is in alpha: this pack is written against the message vocabulary
+in [`meraki/schema-spec`](https://github.com/merakiframework/schema-spec) — `vocabulary-v1.json`,
+the same list every implementation words its verdicts under — and that is still moving, so there is
+nothing stable to pin to yet. It gets a version of its own — not the library's — once
+`meraki/schema` reaches a real release.
 
 ```php
 use Meraki\Schema\Definition;
+use Meraki\Schema\Field\Address;
 use Meraki\Schema\Message\Mf2\Mf2Provider;
 
 $provider = Mf2Provider::fromPackage('meraki/schema-language-english');
 
-$schema = new Definition('signup');
+$schema = new Definition('Australia/Sydney', 'signup');
 $schema->add($schema->createAddressField('billing', ['AU']));
 
 $result = $schema->validate($data, locale: 'en-AU', messages: $provider);
 
-$result->forField('billing')->messages->forPart('postal_code')->first;
+$result->forField('billing')->messages->forPart(Address\Part::PostalCode)->first;
 // "That is not a valid postcode for the country you chose."
 ```
 
@@ -63,7 +66,8 @@ composer test
 
 which is `schema-lang validate . --strict` — the linter that ships with `meraki/schema`. Since this package
 has no code, that is what stands in for a compiler. It reads the vocabulary off the library's own
-classes, so it cannot go stale, and it catches a message using an unimplemented MessageFormat
+classes, so it cannot go stale, and the library's own tests hold those to `vocabulary-v1.json` in
+`meraki/schema-spec`, so a pack that passes is written in the format's terms. It catches a message using an unimplemented MessageFormat
 feature, a key the library never asks for, and — the one that matters most — a message naming a
 variable nothing will fill, such as `{$minimum}` where the library supplies `{$bound}`.
 
@@ -73,10 +77,15 @@ silently — the opposite of what the weekly run is for.
 
 `schema-lang keys` lists every key a pack may define and the variables each may name.
 
+`meraki/schema-spec` is a dev dependency too, though nothing here runs it: it records which edition
+of the vocabulary these keys are written to, `vocabulary-v1.json`, the way a document names its
+edition in `$schema`. When the vocabulary gets a new edition, this is the line that moves.
+
 ## Writing another language
 
 Copy the structure: a repository with `.mfr` files at the root, one per locale, `@locale` at the top
-of each, and a `composer.json` with no autoload section. Then wire the same check into CI.
+of each, and a `composer.json` with no autoload section. Then wire the same check into CI. The keys
+to write are the ones `vocabulary-v1.json` lists; nothing about them is particular to PHP.
 
 The four variables are `{$field}`, `{$kind}`, `{$part}` and `{$bound}`, and they arrive already in
 your language — `{$kind}` and `{$part}` resolve through the `kind.*` and `part.*` entries you

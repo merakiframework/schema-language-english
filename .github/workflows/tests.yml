@@ -34,7 +34,9 @@ jobs:
 
       # This package contains no PHP. meraki/schema is a dev dependency so schema-lang can read
       # the vocabulary off the library's own classes and check every message against it — which is
-      # what stands in for a compiler when a package is nothing but data.
+      # what stands in for a compiler when a package is nothing but data. The library's own tests
+      # hold that vocabulary to vocabulary-v1.json in meraki/schema-spec, the edition these keys
+      # are written to.
       #
       # `dev-main` rather than a tagged constraint, deliberately, while 2.0 is in alpha. The
       # vocabulary is still moving, and the weekly run below exists to notice when it does: a
