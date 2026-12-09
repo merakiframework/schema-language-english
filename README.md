@@ -75,6 +75,10 @@ variable nothing will fill, such as `{$minimum}` where the library supplies `{$b
 Without it an incomplete pack exits 0, which would let a constraint added upstream land here
 silently — the opposite of what the weekly run is for.
 
+The same check runs in CI on every push and pull request, every Monday, and on demand — **Run
+workflow** on the Actions tab, or `gh workflow run tests -R merakiframework/schema-language-english`
+— for when `meraki/schema` has moved and you want to know now whether this pack still covers it.
+
 `schema-lang keys` lists every key a pack may define and the variables each may name.
 
 `meraki/schema-spec` is a dev dependency too, though nothing here runs it: it records which edition

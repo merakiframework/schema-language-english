@@ -8,6 +8,10 @@ on:
     # Weekly, so a constraint renamed in meraki/schema surfaces as a stale key here
     # without waiting for somebody to edit a message.
     - cron: '0 3 * * 1'
+  # By hand, from the Actions tab or `gh workflow run tests`. This pack is checked against
+  # meraki/schema's dev-main, which moves without anything here changing, so "does the pack
+  # still pass?" is worth asking without waiting for Monday or pushing a commit to find out.
+  workflow_dispatch:
 
 permissions:
   contents: read
