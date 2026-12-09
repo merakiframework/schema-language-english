@@ -18,9 +18,9 @@
 #                                         →  postalCodeFormat
 #
 # A kind is named as a definition document names the field's type — `credit-card`, `date-time` —
-# and the keys are the ones vocabulary-v1.json in meraki/schema-spec lists, so this file is
+# and the keys are the ones language-pack-v1.json in meraki/schema-spec lists, so this file is
 # written against the format rather than against any one implementation.
-# `vendor/bin/schema-lang keys` prints the same list.
+# `vendor/bin/check-language-pack . --strict` holds it to that list.
 
 @locale = en
 

@@ -14,7 +14,7 @@ composer require meraki/schema-language-english:dev-main
 ```
 
 `dev-main` while `meraki/schema` is in alpha: this pack is written against the message vocabulary
-in [`meraki/schema-spec`](https://github.com/merakiframework/schema-spec) — `vocabulary-v1.json`,
+in [`meraki/schema-spec`](https://github.com/merakiframework/schema-spec) — `language-pack-v1.json`,
 the same list every implementation words its verdicts under — and that is still moving, so there is
 nothing stable to pin to yet. It gets a version of its own — not the library's — once
 `meraki/schema` reaches a real release.
@@ -64,32 +64,33 @@ composer install
 composer test
 ```
 
-which is `schema-lang validate . --strict` — the linter that ships with `meraki/schema`. Since this package
-has no code, that is what stands in for a compiler. It reads the vocabulary off the library's own
-classes, so it cannot go stale, and the library's own tests hold those to `vocabulary-v1.json` in
-`meraki/schema-spec`, so a pack that passes is written in the format's terms. It catches a message using an unimplemented MessageFormat
-feature, a key the library never asks for, and — the one that matters most — a message naming a
-variable nothing will fill, such as `{$minimum}` where the library supplies `{$bound}`.
+which is `check-language-pack . --strict` — the checker that ships with `meraki/schema-spec`. Since
+this package has no code, that is what stands in for a compiler. Its rules are data in
+`language-pack-v1.json` — every key, the variables each may name, and the part of MessageFormat 2
+every implementation renders — so this pack is checked against the format rather than against any
+one implementation of it, and `meraki/schema`'s own tests hold the library to the same verdicts. It
+catches a message using more of MessageFormat than every implementation renders, a key the format
+does not list, and — the one that matters most — a message naming a variable nothing will fill,
+such as `{$minimum}` where the library supplies `{$bound}`.
 
-`--strict` adds the fourth: a key the library *does* ask for that this pack has no wording for.
-Without it an incomplete pack exits 0, which would let a constraint added upstream land here
-silently — the opposite of what the weekly run is for.
+`--strict` adds the fourth: a key the format says a complete pack has (`completePack`) that this pack
+has no wording for. Without it an incomplete pack exits 0, which would let a constraint added
+upstream land here silently — the opposite of what the weekly run is for.
 
 The same check runs in CI on every push and pull request, every Monday, and on demand — **Run
 workflow** on the Actions tab, or `gh workflow run tests -R merakiframework/schema-language-english`
-— for when `meraki/schema` has moved and you want to know now whether this pack still covers it.
+— for when `meraki/schema-spec` has moved and you want to know now whether this pack still covers it.
 
-`schema-lang keys` lists every key a pack may define and the variables each may name.
-
-`meraki/schema-spec` is a dev dependency too, though nothing here runs it: it records which edition
-of the vocabulary these keys are written to, `vocabulary-v1.json`, the way a document names its
-edition in `$schema`. When the vocabulary gets a new edition, this is the line that moves.
+`language-pack-v1.json` lists every key a pack may define and the variables each may name. The dev
+dependency on `meraki/schema-spec` also records which edition these keys are written to, the way a
+document names its edition in `$schema`. When the format gets a new edition, this is the line that
+moves.
 
 ## Writing another language
 
 Copy the structure: a repository with `.mfr` files at the root, one per locale, `@locale` at the top
 of each, and a `composer.json` with no autoload section. Then wire the same check into CI. The keys
-to write are the ones `vocabulary-v1.json` lists; nothing about them is particular to PHP.
+to write are the ones `language-pack-v1.json` lists; nothing about them is particular to PHP.
 
 The four variables are `{$field}`, `{$kind}`, `{$part}` and `{$bound}`, and they arrive already in
 your language — `{$kind}` and `{$part}` resolve through the `kind.*` and `part.*` entries you
@@ -100,12 +101,14 @@ Full instructions are in [docs/MESSAGES.md](https://github.com/merakiframework/s
 
 ## Development
 
-`meraki/schema` is a dev dependency, pulled from Packagist as `dev-main` — the library ships the
-`schema-lang` linter that checks this pack, and reads the vocabulary off its own classes.
+`meraki/schema-spec` is the only dev dependency, pulled from Packagist as `dev-main`. It defines the
+format this pack is written in and ships the checker that holds it there. `meraki/schema` is not
+needed to check the pack, because the pack is written for every implementation, not for that one.
 
-`dev-main` rather than a tagged constraint while 2.0 is in alpha, deliberately: the vocabulary is
-still moving, and CI runs weekly so a constraint renamed upstream shows up here without waiting
-for somebody to edit a message. Swap to `^2.0` once the keys stop changing.
+`dev-main` rather than a tagged constraint while `meraki/schema` 2.0 is in alpha, deliberately: the
+vocabulary is still moving, and CI runs weekly so a constraint renamed upstream shows up here
+without waiting for somebody to edit a message. Swap to a tagged release of `meraki/schema-spec`
+once the keys stop changing.
 
 ## License
 

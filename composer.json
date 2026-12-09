@@ -26,17 +26,16 @@
     },
     "require": {},
     "require-dev": {
-        "meraki/schema": "dev-main",
         "meraki/schema-spec": "dev-main"
     },
     "scripts": {
-        "test": "schema-lang validate . --strict",
+        "test": "check-language-pack . --strict",
         "ci": [
             "@composer validate --strict",
             "@test"
         ]
     },
     "scripts-descriptions": {
-        "test": "Check every message against what the library actually reports."
+        "test": "Check every message against the format meraki/schema-spec defines."
     }
 }
