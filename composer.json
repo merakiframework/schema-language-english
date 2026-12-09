@@ -26,7 +26,8 @@
     },
     "require": {},
     "require-dev": {
-        "meraki/schema": "dev-main"
+        "meraki/schema": "dev-main",
+        "meraki/schema-spec": "dev-main"
     },
     "scripts": {
         "test": "schema-lang validate . --strict",

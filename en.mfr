@@ -13,11 +13,14 @@
 #
 # Keys are tried most specific first, so a generic sentence can be overridden where it reads badly:
 #
-#   Address.postal_code.postalCodeFormat  →  Address.postalCodeFormat
+#   address.postal_code.postalCodeFormat  →  address.postalCodeFormat
 #                                         →  postal_code.postalCodeFormat
 #                                         →  postalCodeFormat
 #
-# `vendor/bin/schema-lang keys` lists every key this library asks for.
+# A kind is named as a definition document names the field's type — `credit-card`, `date-time` —
+# and the keys are the ones vocabulary-v1.json in meraki/schema-spec lists, so this file is
+# written against the format rather than against any one implementation.
+# `vendor/bin/schema-lang keys` prints the same list.
 
 @locale = en
 
@@ -34,39 +37,39 @@ shape.unreadable = That is not a valid {$kind}.
 shape.oversized = That {$kind} is too large to send.
 shape.interrupted = That {$kind} did not arrive in full. Try again.
 
-Boolean.shape.missing = Answer yes or no.
-Boolean.shape.unreadable = Answer yes or no.
-Collection.shape.unreadable = That is not a list.
-CreditCard.shape.unreadable = Check the card details and try again.
-Enum.shape.unreadable = Choose one of the options offered.
-File.shape.oversized = That file is too large to upload. Choose a smaller one.
-File.shape.interrupted = The upload did not finish. Try again.
-Money.shape.unreadable = Check the amount and the currency.
+boolean.shape.missing = Answer yes or no.
+boolean.shape.unreadable = Answer yes or no.
+collection.shape.unreadable = That is not a list.
+credit-card.shape.unreadable = Check the card details and try again.
+enum.shape.unreadable = Choose one of the options offered.
+file.shape.oversized = That file is too large to upload. Choose a smaller one.
+file.shape.interrupted = The upload did not finish. Try again.
+money.shape.unreadable = Check the amount and the currency.
 
 # =============================================================================================
 # Vocabulary — the words the messages above and below are assembled from
 # =============================================================================================
 
-kind.Address = address
-kind.Boolean = yes-or-no answer
-kind.Collection = list
-kind.CreditCard = card
-kind.Date = date
-kind.DateTime = date and time
-kind.Duration = length of time
-kind.EmailAddress = email address
-kind.Enum = choice
-kind.File = file
-kind.Money = amount
-kind.Name = name
-kind.Number = number
-kind.Password = password
-kind.PhoneNumber = phone number
-kind.Slot = time
-kind.Text = text
-kind.Time = time
-kind.Uri = web address
-kind.Uuid = identifier
+kind.address = address
+kind.boolean = yes-or-no answer
+kind.collection = list
+kind.credit-card = card
+kind.date = date
+kind.date-time = date and time
+kind.duration = length of time
+kind.email-address = email address
+kind.enum = choice
+kind.file = file
+kind.money = amount
+kind.name = name
+kind.number = number
+kind.password = password
+kind.phone-number = phone number
+kind.slot = time
+kind.text = text
+kind.time = time
+kind.uri = web address
+kind.uuid = identifier
 
 part.amount = amount
 part.country = country
@@ -163,8 +166,8 @@ minLowercaseChars = Include at least {$bound} lowercase letters.
 minDigits = Include at least {$bound} digits.
 minSymbols = Include at least {$bound} symbols, such as ! or ?.
 
-Password.minLength = Use at least {$bound} characters. A phrase of a few words is easier to remember than a short password and much harder to guess.
-Password.maxLength = That password is longer than {$bound} characters.
+password.minLength = Use at least {$bound} characters. A phrase of a few words is easier to remember than a short password and much harder to guess.
+password.maxLength = That password is longer than {$bound} characters.
 
 # -- Addresses ---------------------------------------------------------------------------------
 
@@ -183,7 +186,7 @@ knownSubdivision = That is not a {$part} we recognise for the country you chose.
 streetVisitable = Enter a street address. A post office box cannot be delivered to in person.
 streetLineLimit = An address can have at most {$bound} lines.
 
-Address.country.allowedCountries = We can only use addresses in {$bound}.
+address.country.allowedCountries = We can only use addresses in {$bound}.
 
 # -- Parts somebody has not filled in yet ------------------------------------------------------
 
@@ -207,19 +210,19 @@ nameRequired = Enter the cardholder's name as it is printed on the card.
 securityCodeRequired = Enter the security code. It is the 3 or 4 digits on the card.
 countryRequired = Choose a country.
 
-CreditCard.numberRequired = Enter the card number.
-PhoneNumber.numberRequired = Enter a phone number.
+credit-card.numberRequired = Enter the card number.
+phone-number.numberRequired = Enter a phone number.
 
 # -- Phone numbers -------------------------------------------------------------------------------
 
 numberType = Enter a {$bound} number.
 
-PhoneNumber.allowedCountries = Enter a phone number in {$bound}.
+phone-number.allowedCountries = Enter a phone number in {$bound}.
 
 # -- Cards ---------------------------------------------------------------------------------------
 
 # No `expiryFormat`: an expiry that was given and cannot be read is a shape failure now, the same
-# way a bad amount is, so `CreditCard.shape.unreadable` says it and `expiryRequired` covers the
+# way a bad amount is, so `credit-card.shape.unreadable` says it and `expiryRequired` covers the
 # other half.
 numberFormat = A card number is 13 to 19 digits.
 numberChecksum = Check the card number. One of the digits is not right.
@@ -229,4 +232,4 @@ securityCodeFormat = The security code is the 3 or 4 digits on the card.
 
 # -- Money ---------------------------------------------------------------------------------------
 
-Money.amount.scale = That currency is not divided into more than {$bound} decimal places.
+money.amount.scale = That currency is not divided into more than {$bound} decimal places.
