@@ -25,6 +25,10 @@
 # Shape — the value could not be read as this kind of thing at all, so nothing else was checked
 # =============================================================================================
 
+# There is no `shape.incomplete`. A value that arrived without a part it cannot be without —
+# money with no amount, an address with no country — is worded part by part, by that part's
+# `*Required` sentence below, so the message lands under the box that is empty.
+
 shape.missing = This {$kind} is required.
 shape.unreadable = That is not a valid {$kind}.
 shape.oversized = That {$kind} is too large to send.
@@ -37,7 +41,7 @@ CreditCard.shape.unreadable = Check the card details and try again.
 Enum.shape.unreadable = Choose one of the options offered.
 File.shape.oversized = That file is too large to upload. Choose a smaller one.
 File.shape.interrupted = The upload did not finish. Try again.
-Money.shape.unreadable = Enter an amount and a currency.
+Money.shape.unreadable = Check the amount and the currency.
 
 # =============================================================================================
 # Vocabulary — the words the messages above and below are assembled from
@@ -186,6 +190,11 @@ Address.country.allowedCountries = We can only use addresses in {$bound}.
 # A part that was left out is not a part that is wrong, and these are the sentences that say so.
 # They name the part rather than the whole value, so a form marks the box instead of telling
 # somebody their address or their card "is not valid" when they have simply not finished.
+#
+# Most of these are a part the value cannot be without: money's currency and amount, a card's
+# number and expiry, a phone number's number and country, an address's country. Without one the
+# value is incomplete, and these are what the reader is told. The card's name and security code
+# are here for a form that made them required.
 #
 # `numberRequired` belongs to two fields that mean different things by "number", so the generic
 # sentence reads off {$part} and each field says it properly underneath.
