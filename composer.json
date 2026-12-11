@@ -26,7 +26,7 @@
     },
     "require": {},
     "require-dev": {
-        "meraki/schema-spec": "dev-main"
+        "meraki/schema-spec": "^1.3"
     },
     "scripts": {
         "test": "check-language-pack . --strict",

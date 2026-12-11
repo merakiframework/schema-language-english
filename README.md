@@ -10,14 +10,14 @@ A sentence is written once and rendered identically wherever the schema is used.
 ## Using it
 
 ```
-composer require meraki/schema-language-english:dev-main
+composer require meraki/schema-language-english
 ```
 
-`dev-main` while `meraki/schema` is in alpha: this pack is written against the message vocabulary
-in [`meraki/schema-spec`](https://github.com/merakiframework/schema-spec) — `language-pack-v1.json`,
-the same list every implementation words its verdicts under — and that is still moving, so there is
-nothing stable to pin to yet. It gets a version of its own — not the library's — once
-`meraki/schema` reaches a real release.
+This pack is written against the message vocabulary in
+[`meraki/schema-spec`](https://github.com/merakiframework/schema-spec) — `language-pack-v1.json`, the
+same list every implementation words its verdicts under — not against any one implementation. So it
+has a version of its own, measured by that list rather than by the library: see
+[Versions](#versions).
 
 ```php
 use Meraki\Schema\Definition;
@@ -104,16 +104,29 @@ in meraki/schema-spec, which defines the format: what a resource is, how a key i
 complete means, and how to check a pack. `vendor/bin/check-language-pack --keys` lists every key you
 may write, with the variables each may name.
 
+## Versions
+
+A release is versioned by what it does to the keys, not the words:
+
+- **Patch** — wording only. A sentence reads better; every key is the one it was. The words are
+  not an API, and any release may change one.
+- **Minor** — wording for keys a minor release of `meraki/schema-spec` added (a new check, kind or
+  part), or a new variant such as `en_GB.mfr`.
+- **Major** — only with a new edition of the format, when keys are renamed or taken out
+  (`language-pack-v2.json`).
+
+The dev dependency on `meraki/schema-spec` (`^1.3`) names the edition a release is written to, the
+way a document names its edition in `$schema`.
+
 ## Development
 
-`meraki/schema-spec` is the only dev dependency, pulled from Packagist as `dev-main`. It defines the
-format this pack is written in and ships the checker that holds it there. `meraki/schema` is not
-needed to check the pack, because the pack is written for every implementation, not for that one.
+`meraki/schema-spec` is the only dev dependency. It defines the format this pack is written in and
+ships the checker that holds it there. `meraki/schema` is not needed to check the pack, because the
+pack is written for every implementation, not for that one.
 
-`dev-main` rather than a tagged constraint while `meraki/schema` 2.0 is in alpha, deliberately: the
-vocabulary is still moving, and CI runs weekly so a constraint renamed upstream shows up here
-without waiting for somebody to edit a message. Swap to a tagged release of `meraki/schema-spec`
-once the keys stop changing.
+The constraint is a tagged release, so every run checks the pack against the newest release of the
+edition it is written to. When `meraki/schema-spec` releases a minor that adds keys, the weekly run
+fails until this pack has wording for them — and that wording is a minor release here.
 
 ## License
 

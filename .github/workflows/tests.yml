@@ -5,12 +5,12 @@ on:
     branches: [main]
   pull_request:
   schedule:
-    # Weekly, so a constraint renamed in meraki/schema-spec surfaces as a stale key here
+    # Weekly, so a key a new release of meraki/schema-spec adds surfaces here as missing wording
     # without waiting for somebody to edit a message.
     - cron: '0 3 * * 1'
-  # By hand, from the Actions tab or `gh workflow run tests`. This pack is checked against
-  # meraki/schema-spec's dev-main, which moves without anything here changing, so "does the pack
-  # still pass?" is worth asking without waiting for Monday or pushing a commit to find out.
+  # By hand, from the Actions tab or `gh workflow run tests`. This pack is checked against the
+  # newest release of meraki/schema-spec it allows, which changes without anything here changing,
+  # so "does the pack still pass?" is worth asking without waiting for Monday or pushing a commit.
   workflow_dispatch:
 
 permissions:
@@ -43,10 +43,8 @@ jobs:
       # compiler when a package is nothing but data. meraki/schema's own tests hold the library
       # to the same verdicts, so nothing here needs the library itself.
       #
-      # `dev-main` rather than a tagged constraint, deliberately, while meraki/schema 2.0 is in
-      # alpha. The vocabulary is still moving, and the weekly run exists to notice when it does: a
-      # pinned tag would hold this pack against a snapshot and report nothing until somebody
-      # bumped it. Swap to a tagged release once the keys stop changing.
+      # `composer update`, not `install`: there is no lock, so each run takes the newest release
+      # of the edition composer.json names, which is the one a consumer would get.
       - name: Install dependencies
         run: composer update --no-interaction --no-progress --prefer-dist
 
