@@ -2,3 +2,8 @@
 # consumer that is stricter about line endings than this one never has to care where they were
 # edited.
 *.mfr text eol=lf
+
+# What Composer installs is the data, the licence and the README. The rest is for this repository.
+/.github export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
