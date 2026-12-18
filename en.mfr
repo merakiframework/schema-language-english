@@ -101,8 +101,12 @@ bound.false = no
 
 # -- Length and size --------------------------------------------------------------------------
 
-minLength = Use at least {$bound} characters.
-maxLength = Use no more than {$bound} characters.
+# A limit reads "{$bound} or more" and "{$bound} or fewer", never "at least {$bound}" and "no more
+# than {$bound}": the formatter has no plural selection, and "1 or more characters" is right where
+# "at least 1 characters" is not. The same goes for every message below that counts something.
+
+minLength = Use {$bound} or more characters.
+maxLength = Use {$bound} or fewer characters.
 minSize = That file is smaller than {$bound} bytes.
 maxSize = That file is larger than {$bound} bytes.
 
@@ -113,8 +117,8 @@ maxValue = Enter {$bound} or less.
 minAmount = Enter {$bound} or more.
 maxAmount = Enter {$bound} or less.
 step = Enter a {$kind} in steps of {$bound}.
-scale = Use no more than {$bound} decimal places.
-maxPrecision = Use no more than {$bound} significant digits.
+scale = Use {$bound} or fewer decimal places.
+maxPrecision = Use {$bound} or fewer significant digits.
 
 # -- Time -------------------------------------------------------------------------------------
 
@@ -162,13 +166,13 @@ accepted = You have to accept this to continue.
 # -- Passwords ---------------------------------------------------------------------------------
 
 minStrength = This password is too easy to guess. It needs to be at least {$bound}.
-minUppercaseChars = Include at least {$bound} capital letters.
-minLowercaseChars = Include at least {$bound} lowercase letters.
-minDigits = Include at least {$bound} digits.
-minSymbols = Include at least {$bound} symbols, such as ! or ?.
+minUppercaseChars = Include {$bound} or more capital letters.
+minLowercaseChars = Include {$bound} or more lowercase letters.
+minDigits = Include {$bound} or more digits.
+minSymbols = Include {$bound} or more symbols, such as ! or ?.
 
-password.minLength = Use at least {$bound} characters. A phrase of a few words is easier to remember than a short password and much harder to guess.
-password.maxLength = That password is longer than {$bound} characters.
+password.minLength = Use {$bound} or more characters. A phrase of a few words is easier to remember than a short password and much harder to guess.
+password.maxLength = Use {$bound} or fewer characters for that password.
 
 # -- Addresses ---------------------------------------------------------------------------------
 
@@ -185,7 +189,7 @@ postalCodeRequired = Enter a {$part}.
 postalCodeFormat = That is not a valid {$part} for the country you chose.
 knownSubdivision = That is not a {$part} we recognise for the country you chose.
 streetVisitable = Enter a street address. A post office box cannot be delivered to in person.
-streetLineLimit = An address can have at most {$bound} lines.
+streetLineLimit = An address can have {$bound} or fewer lines.
 
 address.country.allowedCountries = We can only use addresses in {$bound}.
 
